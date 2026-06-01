@@ -6,6 +6,11 @@ from collections import defaultdict
 db = read_db()
 
 
+def executeTool(callBack, input):
+    return callBack(input)
+
+
+
 def addProblem(inp: dict) -> dict:
     """
     Adds a new LeetCode problem to the tracker
@@ -76,7 +81,7 @@ def listProblems(inp: dict) -> dict:
 
 
 
-def analyzeWeakTopics() -> dict:
+def analyzeWeakTopics(_dict) -> dict:
     """
     Identify topics where the user's solve rate is lowest.
 
@@ -211,7 +216,7 @@ def updateProblem(inp: dict) -> dict:
 
 
 
-def getStats() -> dict:
+def getStats(_dict) -> dict:
     """
     Compute aggregate statistics over all tracked problems.
 
